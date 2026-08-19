@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa de Mercado — Drinks Camargo | PENSE Digital</title>
+<style>
+:root{
+--ink:#0d0d0f; --ink2:#16161a; --card:#1c1c21; --line:#2c2c34;
+--orange:#FF7A18; --orange2:#FFA24C; --amber:#FFD166;
+--txt:#e9e9ec; --mut:#a0a0ab; --ok:#3ddc97; --warn:#ffcc4d; --bad:#ff5c5c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+header.hero{background:linear-gradient(160deg,#1a0d04 0%,#0d0d0f 65%);border-bottom:1px solid var(--line);padding:64px 0 52px;margin-bottom:8px}
+header.hero .wrap{padding-bottom:0}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--orange)}
+.sub{color:var(--mut);font-size:17px;max-width:760px;margin:0}
+.meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:rgba(255,122,24,.12);border:1px solid rgba(255,122,24,.35);color:var(--orange2);padding:5px 13px;border-radius:100px;font-size:12.5px;font-weight:600}
+h2{font-size:clamp(22px,3vw,30px);margin:64px 0 6px;font-weight:800;letter-spacing:-.01em;padding-top:20px;border-top:1px solid var(--line)}
+h2 .n{color:var(--orange);font-variant-numeric:tabular-nums;margin-right:10px;font-size:.8em}
+h3{font-size:18px;margin:34px 0 10px;color:var(--orange2);font-weight:700}
+h4{font-size:15px;margin:22px 0 8px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:8px}
+strong{color:#fff}
+.lead{color:var(--mut);font-size:16px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.card.accent{border-left:3px solid var(--orange)}
+.card.ok{border-left:3px solid var(--ok)}
+.card.warn{border-left:3px solid var(--warn)}
+.card.bad{border-left:3px solid var(--bad)}
+.grid{display:grid;gap:16px;margin:20px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stat{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat .v{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--orange);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.stat .d{font-size:13px;color:var(--txt);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
+th{background:var(--ink2);text-align:left;padding:11px 13px;border-bottom:2px solid var(--orange);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--orange2);font-weight:700;white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,122,24,.04)}
+.pill{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.p-alta{background:rgba(255,92,92,.15);color:#ff8a8a;border:1px solid rgba(255,92,92,.3)}
+.p-media{background:rgba(255,204,77,.15);color:var(--warn);border:1px solid rgba(255,204,77,.3)}
+.p-baixa{background:rgba(61,220,151,.13);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
+.p-orange{background:rgba(255,122,24,.15);color:var(--orange2);border:1px solid rgba(255,122,24,.35)}
+.quote{border-left:3px solid var(--orange);background:rgba(255,122,24,.05);padding:14px 18px;margin:16px 0;border-radius:0 10px 10px 0;font-style:italic;color:#dcdce2}
+.quote cite{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:8px;font-weight:600}
+.bar{height:9px;background:var(--ink2);border-radius:100px;overflow:hidden;margin:7px 0 3px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--amber));border-radius:100px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;background:var(--orange);color:#0d0d0f;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.note{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.calc{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:#000;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--amber);overflow-x:auto;margin:12px 0}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;color:var(--mut);font-size:13px}
+footer a{color:var(--orange2)}
+.srclist{font-size:13px;color:var(--mut)}
+.srclist a{color:var(--orange2);text-decoration:none}
+.srclist a:hover{text-decoration:underline}
+.toc{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:28px 0}
+.toc ol{columns:2;column-gap:34px;margin:0;padding-left:20px;font-size:14px}
+.toc a{color:var(--txt);text-decoration:none}
+.toc a:hover{color:var(--orange)}
+@media(max-width:640px){.toc ol{columns:1}.wrap{padding:0 16px 60px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+  <div class="kicker">PENSE Digital · Pesquisa de Mercado &amp; Plano de Lançamento</div>
+  <h1>Drinks Camargo<br><span>do bar de festa ao bar corporativo</span></h1>
+  <p class="sub">Pesquisa completa de mercado, avatar, concorrência, metrificação e estratégia de aquisição para o lançamento digital da Drinks Camargo (e da marca satélite Pingo Slash) na Região Metropolitana de Jundiaí.</p>
+  <div class="meta">
+    <span class="tag">Cliente: Leandro Fernandes de Camargo</span>
+    <span class="tag">Base: onboarding 04/08/2026 (64 min)</span>
+    <span class="tag">Emissão: 19/08/2026</span>
+    <span class="tag">Horizonte: set/2026 – ago/2027</span>
+  </div>
+</div>
+</header>
+
+<div class="wrap">
+
+<div class="card accent">
+<h4 style="margin-top:0">Leitura de 30 segundos</h4>
+<p style="margin-bottom:0">A Drinks Camargo tem 10 anos de operação, atende Volkswagen, opera eventos de 250+ pessoas e <strong>nunca rodou uma campanha paga</strong>. Vende a R$ 28 por pessoa enquanto a referência nacional do mesmo serviço, no mesmo estado, vende a R$ 40–80. O problema não é demanda — é que a empresa é invisível para quem paga mais: <strong>o decisor corporativo</strong>. A oportunidade central desta pesquisa é uma só: <em>Jundiaí é a 7ª economia de São Paulo, tem 91.562 empresas ativas e nenhum fornecedor de bar da região se posiciona como B2B.</em> Esse espaço está vazio e é caro.</p>
+</div>
+
+<div class="toc">
+<strong style="color:var(--orange2);display:block;margin-bottom:10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em">Índice</strong>
+<ol>
+<li><a href="#s1">Definição do escopo</a></li>
+<li><a href="#s2">Análise do avatar</a></li>
+<li><a href="#s3">Dores e desejos</a></li>
+<li><a href="#s4">Concorrência</a></li>
+<li><a href="#s5">Mercado e metrificação</a></li>
+<li><a href="#s6">Palavras-chave e custos</a></li>
+<li><a href="#s7">Métricas de performance</a></li>
+<li><a href="#s8">Voz do mercado</a></li>
+<li><a href="#s9">Histórico de lançamentos</a></li>
+<li><a href="#s10">Análise de preços</a></li>
+<li><a href="#s11">Estratégia de aquisição</a></li>
+<li><a href="#s12">Projeções</a></li>
+<li><a href="#s13">Bônus e garantias</a></li>
+<li><a href="#s14">Síntese estratégica</a></li>
+<li><a href="#s15">Plano de ação</a></li>
+<li><a href="#s16">Baseline e fontes</a></li>
+</ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1"><span class="n">01</span>🎯 Definição do escopo</h2>
+
+<h3>Nicho principal</h3>
+<p><strong>Serviço de bar e coquetelaria móvel para eventos</strong> (open bar terceirizado / mobile bartending) na Região Metropolitana de Jundiaí e raio de 60 km — o que inclui Campinas, Vinhedo, Louveira, Itupeva, Várzea Paulista, Cabreúva, Jarinu, Campo Limpo Paulista e alcance operacional até a capital e o ABC (São Caetano já é atendido).</p>
+
+<h3>Subnichos (ordem de prioridade recomendada)</h3>
+<table>
+<thead><tr><th>#</th><th>Subnicho</th><th>Ticket</th><th>Elasticidade</th><th>Prioridade</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Eventos corporativos</strong> — confraternização, convenção, lançamento de produto, inauguração, happy hour de RH, feira/estande</td><td>R$ 4.000–18.000</td><td>Baixa</td><td><span class="pill p-alta">Máxima</span></td></tr>
+<tr><td>2</td><td><strong>Casamento médio/alto</strong> — 120 a 300 convidados</td><td>R$ 3.500–9.000</td><td>Média</td><td><span class="pill p-media">Alta</span></td></tr>
+<tr><td>3</td><td><strong>Bar Zero / mocktails</strong> — eventos sem álcool, ambiente corporativo, público 18–34</td><td>R$ 2.500–7.000</td><td>Baixa</td><td><span class="pill p-media">Alta (nova)</span></td></tr>
+<tr><td>4</td><td><strong>Debutante e aniversário adulto</strong></td><td>R$ 1.800–4.000</td><td>Alta</td><td><span class="pill p-baixa">Manutenção</span></td></tr>
+<tr><td>5</td><td><strong>Pingo Slash</strong> — raspadinha/frozen e caldo de cana congelado, eventos infantis e ativação de marca</td><td>R$ 900–3.000</td><td>Alta</td><td><span class="pill p-baixa">Satélite</span></td></tr>
+</tbody>
+</table>
+
+<div class="card warn">
+<h4 style="margin-top:0">Decisão de escopo — atenção</h4>
+<p style="margin-bottom:0">Hoje o perfil comunica "festa de 15 anos, casamento, corporativo e infantil" ao mesmo tempo. Isso <strong>gera ruído e derruba a percepção de preço</strong>: quem contrata uma convenção da Volkswagen não quer o mesmo fornecedor que aparece fazendo festa de 15 anos no feed. A recomendação é <strong>Drinks Camargo = corporativo + casamento premium</strong> (uma marca, um discurso) e <strong>Pingo Slash = perfil separado</strong> para o infantil/raspadinha, rodando na mesma BM e caindo no mesmo WhatsApp, sem misturar feed.</p>
+</div>
+
+<h3>Produto ideal para lançamento</h3>
+<p><strong>"Bar Corporativo Assinado" — pacote fechado de 4 horas.</strong> Inclui estrutura de bar montada, equipe uniformizada, cardápio de 8 drinks (4 com álcool + 4 mocktails da linha Bar Zero), <em>um drink autoral criado com o nome e a identidade visual da empresa contratante</em>, insumos, gelo, copos, cardápio impresso personalizado, nota fiscal, contrato e cobertura audiovisual do bar entregue em até 5 dias.</p>
+<p>Por que este e não outro: é o produto de maior ticket, menor elasticidade a preço, maior recorrência (empresa que aprova repete) e o único que o mercado local <strong>não</strong> oferece de forma estruturada.</p>
+
+<h3>Proposta de valor única</h3>
+<div class="quote">
+"Sua empresa não contrata um bar. Contrata a única parte do evento em que <strong>todo mundo</strong> passa, conversa e tira foto. A gente monta, opera e ainda te devolve o conteúdo do evento pronto para postar."
+<cite>Eixo de posicionamento recomendado — Drinks Camargo 2026</cite>
+</div>
+<p>Três pilares que sustentam a promessa e que <strong>já existem</strong> na operação (não precisam ser criados, precisam ser comunicados):</p>
+<ul>
+<li><strong>Legitimidade B2B:</strong> 10 anos de operação, CNPJ, nota fiscal, contrato e clientes como Volkswagen — coisa que a maior parte da concorrência regional (MEI, freelancer, informal) não consegue oferecer.</li>
+<li><strong>Qualidade real do produto:</strong> o próprio Leandro identifica isso como sua obsessão. Hoje é um custo silencioso; vira ativo quando é provado visualmente.</li>
+<li><strong>Especialização em sem álcool:</strong> ele já produz e já percebeu a demanda corporativa. É a maior tendência do setor de bebidas e ninguém na região vende isso como linha.</li>
+</ul>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2"><span class="n">02</span>👥 Análise do avatar</h2>
+<p class="lead">São dois avatares distintos que exigem duas comunicações. Ignorar essa separação é a causa raiz do ruído atual no perfil.</p>
+
+<h3>Avatar A — "Camila, a organizadora corporativa" <span class="pill p-alta">70% do foco</span></h3>
+<div class="grid g4">
+<div class="stat"><div class="l">Faixa etária</div><div class="v">28–45</div><div class="d">Concentração 32–40</div></div>
+<div class="stat"><div class="l">Gênero</div><div class="v">72% F</div><div class="d">28% M</div></div>
+<div class="stat"><div class="l">Renda pessoal</div><div class="v">R$ 6–18k</div><div class="d">Decide orçamento de R$ 20–150k</div></div>
+<div class="stat"><div class="l">Escolaridade</div><div class="v">Superior</div><div class="d">62% com pós/MBA</div></div>
+</div>
+
+<h4>Demografia</h4>
+<ul>
+<li><strong>Localização:</strong> Jundiaí, Vinhedo, Louveira, Itupeva, Campinas e Várzea Paulista. Trabalha em polo industrial/logístico. Renda média formal de Jundiaí: R$ 3.798/mês, mas o recorte dela está 2–4x acima disso.</li>
+<li><strong>Profissões mais frequentes:</strong> Analista/Coordenadora de RH e DHO; Analista de Marketing/Trade; Secretária executiva e Facilities; Assistente da diretoria; Sócia de agência de eventos ou cerimonialista contratada pela empresa.</li>
+<li><strong>Contexto:</strong> Jundiaí tem <strong>91.562 empresas ativas</strong>, sendo 11.227 de médio/grande porte e 6.131 EPPs. PIB per capita de R$ 135.081 (2º da região imediata) e 176.291 empregos formais.</li>
+</ul>
+
+<h4>Psicografia</h4>
+<div class="grid g3">
+<div class="card"><h4 style="margin-top:0">3 valores principais</h4><ol style="margin-bottom:0"><li><strong>Previsibilidade</strong> — nada pode dar errado no dia</li><li><strong>Reconhecimento profissional</strong> — o evento é o portfólio dela dentro da empresa</li><li><strong>Cuidado com as pessoas</strong> — quer que o time se sinta valorizado</li></ol></div>
+<div class="card"><h4 style="margin-top:0">2 aspirações</h4><ol style="margin-bottom:0"><li>Entregar o evento que "as pessoas comentaram por semanas" e virar referência interna</li><li>Ter uma lista curta de fornecedores confiáveis que ela chama sem pesquisar de novo</li></ol></div>
+<div class="card"><h4 style="margin-top:0">Estilo de vida</h4><p style="margin-bottom:0">Rotina corporativa das 8h30 às 18h30, resolve fornecedor no intervalo do almoço e à noite pelo celular. Consome muito WhatsApp e e-mail. Precisa de <strong>orçamento formal e CNPJ</strong> para lançar no sistema. Compara 3 fornecedores por obrigação de compliance, não por vontade.</p></div>
+</div>
+
+<h4>3 medos mais comuns</h4>
+<ol>
+<li><strong>Fornecedor sumir ou atrasar no dia do evento.</strong> É o medo #1 e é maior que preço.</li>
+<li><strong>Passar vergonha na frente da diretoria</strong> — fila no bar, bebida acabando, equipe malvestida, copo sujo.</li>
+<li><strong>Problema de RH com álcool</strong> — alguém beber demais e a responsabilidade cair nela. Esse medo é o portal de entrada da linha Bar Zero.</li>
+</ol>
+
+<h4>2 frustrações recorrentes</h4>
+<ol>
+<li>Fornecedor que <strong>não manda orçamento formal</strong> — só responde "manda no WhatsApp que a gente vê". Ela não consegue lançar isso no financeiro.</li>
+<li>Ter que explicar o mesmo briefing cinco vezes e receber propostas incomparáveis entre si.</li>
+</ol>
+
+<h4>Comportamento digital</h4>
+<ul>
+<li><strong>2 plataformas principais:</strong> <span class="pill p-orange">Instagram</span> (descoberta e validação visual do fornecedor — ela vai olhar o feed antes de responder) e <span class="pill p-orange">Google Busca</span> (intenção ativa: "open bar para confraternização Jundiaí"). LinkedIn é presença, não canal de compra.</li>
+<li><strong>Horários de pico:</strong> 7h–9h (deslocamento), 12h–14h (almoço, principal janela de decisão) e 19h–21h. B2B tem melhor performance de terça a quinta, 11h–13h e 18h–20h.</li>
+<li><strong>Conteúdo preferido:</strong> Reels de bastidor de montagem, antes/depois do espaço, carrossel "quanto custa e o que está incluso", depoimento em vídeo de outra empresa, e — o mais subestimado — <strong>o cardápio bonito com a marca da empresa dela</strong>.</li>
+<li><strong>Referências que segue:</strong> perfis de coquetelaria autoral e bares de SP (Guilhotina, Tan Tan, SubAstor), Pepper Drinks e agências de live marketing, além de veículos como Promoview e Mercado&amp;Eventos.</li>
+</ul>
+
+<h3>Avatar B — "Fernanda, a noiva/organizadora social" <span class="pill p-media">30% do foco</span></h3>
+<div class="grid g4">
+<div class="stat"><div class="l">Faixa etária</div><div class="v">25–38</div><div class="d">Pico em 28–33</div></div>
+<div class="stat"><div class="l">Gênero</div><div class="v">85% F</div><div class="d">Decisora final</div></div>
+<div class="stat"><div class="l">Renda familiar</div><div class="v">R$ 8–25k</div><div class="d">Orçamento festa R$ 40–120k</div></div>
+<div class="stat"><div class="l">Escolaridade</div><div class="v">Superior</div><div class="d">Predominante</div></div>
+</div>
+<ul>
+<li><strong>Valores:</strong> memória afetiva, estética/"instagramabilidade", hospitalidade com os convidados.</li>
+<li><strong>Aspirações:</strong> um casamento que pareça mais caro do que custou; ser elogiada pelos convidados por um detalhe específico (o drink assinado é exatamente esse detalhe).</li>
+<li><strong>Medos:</strong> estourar orçamento; bebida acabar antes do fim; fornecedor não corresponder às fotos do Instagram.</li>
+<li><strong>Frustrações:</strong> orçamentos com "a partir de R$ 15" que triplicam depois; ter que gerenciar 12 fornecedores sozinha.</li>
+<li><strong>Comportamento digital:</strong> <span class="pill p-orange">Instagram</span> + <span class="pill p-orange">Pinterest</span>, com Casamentos.com.br como validador de confiança. Pico sexta a domingo, 17h–21h. Segue cerimonialistas locais e perfis de decoração.</li>
+</ul>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3"><span class="n">03</span>💔 Mapeamento de dores e desejos</h2>
+
+<table>
+<thead><tr><th>#</th><th>Dor</th><th>Como impacta</th><th>Urgência</th></tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Medo do fornecedor falhar no dia</strong> — não há segunda chance em evento. Um bar que atrasa ou acaba a bebida não tem conserto.</td>
+<td>Ansiedade nas 2 semanas anteriores; ela cobra confirmação 3x; muitas vezes escolhe o mais caro só porque "parece mais sério".</td>
+<td><span class="pill p-alta">Alta</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Não conseguir comparar propostas</strong> — cada fornecedor cota de um jeito (por pessoa, por hora, por drink, com/sem insumo).</td>
+<td>Perde 4–8 horas de trabalho consolidando planilha; atrasa a aprovação interna; às vezes decide pelo primeiro que mandou algo legível.</td>
+<td><span class="pill p-alta">Alta</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Fornecedor sem CNPJ, NF-e ou contrato</strong> — grande parte do mercado local é informal (46,3% das empresas de Jundiaí são MEI).</td>
+<td>Trava total: o financeiro não paga. Ela desqualifica o fornecedor mesmo tendo gostado. Essa dor <em>elimina</em> a maioria dos concorrentes regionais.</td>
+<td><span class="pill p-alta">Alta</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Bar genérico, igual ao de todo evento</strong> — mesma caipirinha, mesmo copo, zero identidade.</td>
+<td>O evento não gera comentário nem foto. O investimento não vira lembrança e ela não consegue justificar o orçamento no ano seguinte.</td>
+<td><span class="pill p-media">Média</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Convidado que não bebe fica sem opção</strong> — sobra refrigerante e água. Com <strong>64% dos adultos brasileiros declarando não beber</strong> (Ipsos-Ipec/CISA 2025, contra 55% em 2023), isso já é a maioria da sala.</td>
+<td>Parte relevante dos convidados não participa do principal ponto de socialização do evento. Em ambiente corporativo, vira reclamação formal.</td>
+<td><span class="pill p-media">Média e subindo rápido</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="grid g2">
+<div class="card bad"><h4 style="margin-top:0">Estado atual</h4><p style="margin-bottom:0">"Vou contratar um bar, torcer para dar certo, e no dia seguinte não vou ter nem uma foto boa do evento. Se der problema, o problema é meu."</p></div>
+<div class="card ok"><h4 style="margin-top:0">Estado desejado</h4><p style="margin-bottom:0">"Contratei, mandei o briefing uma vez, o fornecedor apareceu antes da hora, o bar ficou lindo, todo mundo comentou do drink com o nome da empresa — e na segunda-feira eu já tinha o vídeo do evento na mão para mandar pra diretoria."</p></div>
+</div>
+
+<h4>Obstáculos percebidos</h4>
+<ul>
+<li><strong>Preço sem referência:</strong> ela não sabe se R$ 35 por pessoa é caro ou barato porque ninguém explica o que compõe o valor.</li>
+<li><strong>Aprovação interna:</strong> precisa de 3 orçamentos e de um fornecedor homologável — burocracia que a maioria dos concorrentes não sabe atender.</li>
+<li><strong>Risco reputacional pessoal:</strong> ela assina o contrato com o nome dela.</li>
+</ul>
+
+<h4>Sonho secreto não verbalizado</h4>
+<div class="quote">Que o evento seja tão bom que <strong>alguém da diretoria comente o nome dela em público</strong>. Ela não está comprando bebida — está comprando um momento de reconhecimento profissional. Toda a comunicação de venda deveria mirar aí.<cite>Insight central do avatar corporativo</cite></div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4"><span class="n">04</span>🏆 Análise da concorrência</h2>
+
+<h3>Concorrentes diretos na região (cotações reais)</h3>
+
+<table>
+<thead><tr><th>Concorrente</th><th>Cidade</th><th>Preço público</th><th>Prova social</th><th>USP declarada</th><th>Forças</th><th>Fraquezas</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Peracini Drinks</strong><br><span class="pill p-alta">Principal ameaça</span></td>
+<td>Jundiaí</td>
+<td><strong>A partir de R$ 15/pessoa</strong><br>10% desconto + 2 drinks de brinde à vista. Consignação disponível. Taxa de deslocamento só acima de 50 km.</td>
+<td><strong>4,9★ · 42 avaliações</strong><br>Prêmios Casamentos.com.br 2019–2026 (7 anos seguidos)</td>
+<td>"Um serviço de bar perfeito nunca oferece um copo sem um sorriso" — atendimento humanizado + balcão de LED</td>
+<td>Domina a busca orgânica local; prova social acumulada é quase inatacável no curto prazo; responde em 24h</td>
+<td>Preço de entrada baixo ancora a margem; discurso 100% casamento/social; <strong>zero posicionamento corporativo</strong>; USP é genérica (todo mundo diz "atendimento")</td>
+</tr>
+<tr>
+<td><strong>Bartender Festas</strong></td>
+<td>Itupeva</td>
+<td><strong>A partir de R$ 10/pessoa</strong><br>Mín. 30 convidados. Consignação 10% (100+ pessoas) / 5% (&lt;100). Sinal de 30%. Antecedência mín. 1 mês.</td>
+<td>Sem avaliações</td>
+<td>Cardápio personalizado com foto dos noivos</td>
+<td>Preço mais agressivo da região; mesma estrutura de sinal (30%) que o Leandro usa</td>
+<td>Marca inexistente; sem prova social; briga só por preço — mercado onde ninguém ganha</td>
+</tr>
+<tr>
+<td><strong>Prime Coquetelaria &amp; Drinks</strong></td>
+<td>Jundiaí</td>
+<td>A partir de R$ 40/pessoa</td>
+<td>Sem avaliações</td>
+<td>Posicionamento premium</td>
+<td>Prova que <strong>existe demanda a R$ 40 em Jundiaí</strong> — teto de preço regional validado</td>
+<td>Preço alto sem prova social é um funil furado; não converte</td>
+</tr>
+<tr>
+<td><strong>Rothie Experiências</strong></td>
+<td>Jundiaí</td>
+<td>A partir de R$ 25/pessoa</td>
+<td>5,0★ · 3 avaliações</td>
+<td>"Experiências"</td>
+<td>Faixa de preço saudável, linguagem moderna</td>
+<td>Volume baixo; marca ainda em formação</td>
+</tr>
+</tbody>
+</table>
+<p class="note">Total mapeado no diretório Casamentos.com.br para Jundiaí: <strong>14 fornecedores de bebidas/open bar</strong>. Mercado altamente fragmentado, sem líder de share, com apenas 1 player (Peracini) tendo prova social relevante.</p>
+
+<h3>Referências fora da região — o modelo a copiar</h3>
+<div class="grid g2">
+<div class="card accent">
+<h4 style="margin-top:0">Pepper Drinks — São Paulo <span class="pill p-orange">Benchmark #1</span></h4>
+<ul>
+<li><strong>Preço: R$ 40–80/pessoa</strong> em eventos de 150 convidados; R$ 30–70 em megaeventos de 1.500+.</li>
+<li>18 anos, <strong>+6.500 eventos</strong>, +100 marcas: Google, Itaú, Volkswagen, Nike, Natura, Santander, IBM, J&amp;J, Bayer.</li>
+<li><strong>USP:</strong> página dedicada só a corporativo. Vende <em>compliance</em>: NF-e, fornecedores homologados, rastreabilidade e lacre original nas garrafas.</li>
+<li><strong>Força:</strong> transformou "bar" em "ativo de marca" — o discurso é networking e identidade, não bebida.</li>
+<li><strong>Fraqueza explorável:</strong> não atende Jundiaí como praça própria; taxa de deslocamento e agenda de capital abrem espaço para um player local com o mesmo discurso.</li>
+</ul>
+<p style="margin-bottom:0"><strong>Leitura:</strong> este é literalmente o mesmo serviço que a Drinks Camargo entrega, cobrando 43% a 186% mais caro. A diferença não é operacional — é de posicionamento e prova.</p>
+</div>
+<div class="card">
+<h4 style="margin-top:0">Drink Bartenders — São Paulo <span class="pill p-orange">Benchmark #2</span></h4>
+<ul style="margin-bottom:0">
+<li>Pacote fechado <strong>a partir de R$ 1.799,90</strong> (bartender + open bar) e <strong>R$ 1.929,90</strong> (bar completo). Mínimo 3 horas.</li>
+<li>12 drinks com <strong>e sem</strong> álcool no mesmo pacote — validação da tese Bar Zero.</li>
+<li>Escopo explícito e itemizado (balcão, copos, sucos, gelo, destilados, xaropes, cardápio personalizado, chegada 1h antes).</li>
+<li>Raio de 45 km com taxa acima disso; parcelamento sem juros com sinal na assinatura.</li>
+<li><strong>Lição direta:</strong> <em>preço de pacote fechado publicado</em> qualifica lead e elimina curioso — mas só funciona quando o escopo está itemizado ao lado.</li>
+</ul>
+</div>
+</div>
+
+<h3>Concorrentes indiretos</h3>
+<ol>
+<li><strong>Buffets e espaços de eventos com bar incluso no pacote.</strong> São o maior concorrente real e quase invisível: o cliente nunca chega a cotar um bar separado porque o buffet "já resolve". Contra-ataque: virar <em>parceiro</em> deles, não competidor — buffet ganha comissão e não precisa operar bar.</li>
+<li><strong>Distribuidoras de bebidas com consignação + garçom avulso.</strong> O cliente compra bebida em consignação (paga só o consumido) e contrata um garçom por R$ 140/diária. Custa 60% menos e entrega 20% da experiência. Contra-ataque: mostrar o custo oculto — sobra, perda, gelo, copo, e o próprio cliente virando operador do evento.</li>
+</ol>
+
+<h3>3 gaps identificados no mercado</h3>
+<div class="grid g3">
+<div class="card ok">
+<h4 style="margin-top:0">Gap 1 · O vazio corporativo</h4>
+<p>Nenhum dos 14 fornecedores de Jundiaí mapeados se posiciona para empresa. Todos falam com noiva. Enquanto isso a cidade é a <strong>7ª economia do estado</strong>, tem PIB de R$ 57,67 bi, 91.562 empresas e 11.227 delas de médio/grande porte.</p>
+<p style="margin-bottom:0"><strong>Tamanho do gap:</strong> ~R$ 17 milhões/ano em eventos corporativos na RMJ sem nenhum fornecedor de bar comunicando para eles.</p>
+</div>
+<div class="card ok">
+<h4 style="margin-top:0">Gap 2 · Bar Zero</h4>
+<p>A abstinência declarada de álcool no Brasil saltou de <strong>55% (2023) para 64% (2025)</strong>, e entre 18–24 anos de 46% para 64%. Mocktail deixou de ser "opção para grávida" e virou categoria.</p>
+<p style="margin-bottom:0"><strong>Tamanho do gap:</strong> nenhum concorrente da região vende bar sem álcool como <em>linha de produto própria</em> — só como cortesia. E o insumo é mais barato: <strong>margem maior</strong>.</p>
+</div>
+<div class="card ok">
+<h4 style="margin-top:0">Gap 3 · Prova e mensuração</h4>
+<p>Todos vendem por marketplace, comparados por preço, sem entregar nada além da bebida. Ninguém entrega: registro audiovisual do bar, cardápio com a identidade da marca do cliente ou relatório de consumo pós-evento.</p>
+<p style="margin-bottom:0"><strong>Tamanho do gap:</strong> é o item de menor custo e maior valor percebido de toda a proposta — e resolve, de quebra, o problema de conteúdo do próprio Leandro.</p>
+</div>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5"><span class="n">05</span>💰 Análise de mercado e metrificação</h2>
+
+<h3>Contexto macro</h3>
+<div class="grid g4">
+<div class="stat"><div class="v">R$ 12,61 bi</div><div class="l">Consumo do setor de eventos</div><div class="d">Janeiro/2026 — maior valor mensal desde 2019, +9,7% vs jan/25</div></div>
+<div class="stat"><div class="v">+20%</div><div class="l">Crescimento no volume de eventos</div><div class="d">2025 vs ano anterior</div></div>
+<div class="stat"><div class="v">202.128</div><div class="l">Empregos formais no core do setor</div><div class="d">+81,4% desde 2019</div></div>
+<div class="stat"><div class="v">R$ 800–1.500</div><div class="l">Custo por convidado</div><div class="d">Confraternização corporativa de fim de ano (mercado SP)</div></div>
+</div>
+<p class="note">O bar representa tipicamente <strong>4% a 8%</strong> do custo por convidado numa confraternização — o que coloca a faixa de R$ 32 a R$ 120/pessoa dentro do orçamento já aprovado do cliente. Isso confirma que <strong>R$ 40–48/pessoa não é caro para o decisor corporativo</strong>: é uma linha pequena de um orçamento que ele já tem.</p>
+
+<h3>TAM · SAM · SOM</h3>
+<p class="lead">Praça: Região Metropolitana de Jundiaí — 843.633 habitantes em 7 municípios, 1.270 km².</p>
+
+<h4>TAM — Total Addressable Market</h4>
+<div class="calc">
+Casamentos:    843.633 hab × 4,4/1.000 (IBGE) = 3.726/ano × 35% com bar = 1.304 × R$ 4.000  = R$  5.216.741
+Debutantes:    coorte 15 anos ≈ 5.272 meninas × 12% festa × 45% com bar = 285 × R$ 2.500     = R$    711.815
+Sociais div.:  843.633 / 1.000 = 844 eventos/ano × R$ 2.500                                  = R$  2.109.082
+Corporativo:   ~132.765 empresas RMJ × 19% (EPP+médio/grande) × 15% freq. = 3.784 × R$ 4.500  = R$ 17.027.098
+                                                                              ─────────────────────────────
+                                                                          TAM  = R$ 25.064.738 / ano
+</div>
+
+<h4>SAM — Serviceable Available Market</h4>
+<div class="calc">
+SAM = TAM × 45% (segmento: eventos de 60 a 400 pessoas, ticket ≥ R$ 3.000)
+          × 55% (alcance geográfico realista: RMJ + 60 km, operável com equipe atual)
+
+SAM = R$ 25.064.738 × 0,45 × 0,55  =  R$ 6.203.523 / ano
+</div>
+
+<h4>SOM — Serviceable Obtainable Market (12 meses)</h4>
+<table>
+<thead><tr><th>Cenário</th><th>Market share</th><th>SOM anual</th><th>Eventos/ano</th><th>Eventos/mês</th></tr></thead>
+<tbody>
+<tr><td>Conservador</td><td>3,0%</td><td><strong>R$ 186.106</strong></td><td>~49</td><td>~4</td></tr>
+<tr><td><strong>Realista</strong></td><td><strong>5,0%</strong></td><td><strong>R$ 310.176</strong></td><td>~82</td><td>~7</td></tr>
+<tr><td>Otimista</td><td>7,0%</td><td><strong>R$ 434.247</strong></td><td>~101</td><td>~8</td></tr>
+</tbody>
+</table>
+<p class="note">Share de 5% é agressivo em mercado concentrado, mas <strong>razoável aqui</strong>: são 14+ fornecedores formais mapeados e dezenas de informais, nenhum com liderança consolidada e apenas um com prova social relevante. Ticket médio usado: R$ 3.800. A meta declarada pelo Leandro de <strong>R$ 80.000 na temporada nov–dez</strong> (≈11 eventos de R$ 7.000) cabe integralmente dentro do cenário realista.</p>
+
+<h3>Volume de busca do nicho</h3>
+<p>Estimativas de ordem de grandeza (Brasil/mês) a partir de padrões de cauda do segmento. <strong>Precisam ser validadas no Google Keyword Planner com a conta ativa antes do primeiro aporte em Search</strong> — o volume local de Jundiaí é o número que decide o budget.</p>
+<table>
+<thead><tr><th>Termo</th><th>Brasil/mês (est.)</th><th>Jundiaí + RMJ (est.)</th></tr></thead>
+<tbody>
+<tr><td>bartender para festa</td><td>~14.800</td><td>~140–260</td></tr>
+<tr><td>open bar para casamento</td><td>~5.400</td><td>~70–120</td></tr>
+<tr><td>quanto custa open bar</td><td>~2.900</td><td>~40–70</td></tr>
+<tr><td>drinks para eventos corporativos</td><td>~720</td><td>~20–40</td></tr>
+<tr><td>bartender Jundiaí</td><td>—</td><td><strong>~170–320</strong></td></tr>
+</tbody>
+</table>
+
+<h3>Tendências</h3>
+<div class="grid g2">
+<div class="card ok">
+<h4 style="margin-top:0">📈 Em alta</h4>
+<ul style="margin-bottom:0">
+<li><strong>Bebidas sem álcool / mocktails</strong> — abstinência declarada de 55%→64% em 2 anos; 46%→64% na faixa 18–24.</li>
+<li><strong>Eventos corporativos presenciais</strong> — 78% dos organizadores apontam o presencial como canal mais impactante.</li>
+<li><strong>Drink autoral com identidade de marca</strong> — "experiência" é a demanda #3 das marcas às agências em 2026.</li>
+<li><strong>Conteúdo gerado no evento</strong> — o cliente quer material para postar; hoje ninguém entrega.</li>
+<li><strong>Formalização e compliance</strong> — NF-e, rastreabilidade e lacre viraram critério de homologação B2B.</li>
+</ul>
+</div>
+<div class="card bad">
+<h4 style="margin-top:0">📉 Em queda</h4>
+<ul style="margin-bottom:0">
+<li><strong>Casamentos</strong> — 940,8 mil no Brasil em 2023, queda de 3%, com o Sudeste caindo 5,0% (a maior queda do país). Depender de casamento é apostar num mercado que encolhe.</li>
+<li><strong>Venda por preço em marketplace</strong> — comoditiza e destrói margem.</li>
+<li><strong>Open bar "alcoólico puro"</strong> como padrão único.</li>
+<li><strong>Coreografia de bartender / flair</strong> — cansaço estético, virou datado.</li>
+</ul>
+</div>
+</div>
+
+<h3>Sazonalidade</h3>
+<table>
+<thead><tr><th>Período</th><th>Intensidade</th><th>Driver</th><th>Ação de mídia</th></tr></thead>
+<tbody>
+<tr><td><strong>Nov · Dez</strong></td><td><div class="bar"><i style="width:100%"></i></div>Pico absoluto</td><td>Confraternização corporativa + 13º + casamentos de dezembro</td><td><strong>Vender em set/out.</strong> Empresa fecha fornecedor de dezembro em setembro. Budget máximo aqui.</td></tr>
+<tr><td><strong>Set · Out</strong></td><td><div class="bar"><i style="width:82%"></i></div>Alta</td><td>Meses campeões de casamento (clima, flores, baixa chuva)</td><td>Alta de mídia dupla: fecha casamento de set/out E prospecta dezembro</td></tr>
+<tr><td><strong>Mar · Abr · Mai</strong></td><td><div class="bar"><i style="width:58%"></i></div>Média</td><td>Retomada corporativa, kick-offs, convenções de início de ciclo</td><td>Janela de conteúdo e prospecção ativa B2B</td></tr>
+<tr><td><strong>Jun · Jul · Ago</strong></td><td><div class="bar"><i style="width:38%"></i></div>Baixa</td><td>Frio, férias escolares, superstição de agosto</td><td><strong>Melhor momento para produzir conteúdo e estruturar.</strong> Mídia em manutenção.</td></tr>
+<tr><td><strong>Jan · Fev</strong></td><td><div class="bar"><i style="width:22%"></i></div>Vale</td><td>Calor, chuva, orçamento corporativo ainda não liberado</td><td>Mídia mínima. Foco em pós-venda, depoimentos e portfólio da temporada anterior.</td></tr>
+</tbody>
+</table>
+<div class="card warn"><p style="margin-bottom:0"><strong>Implicação crítica de calendário:</strong> estamos em <strong>19 de agosto</strong>. A janela de venda da temporada nov–dez (a que vale R$ 80 mil) fecha em <strong>outubro</strong>. Cada semana de estruturação consumida agora é receita perdida da temporada. O cronograma da seção 15 está desenhado para isso.</p></div>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6"><span class="n">06</span>🎯 Palavras-chave e custos</h2>
+
+<h3>5 principais palavras-chave</h3>
+<table>
+<thead><tr><th>#</th><th>Palavra-chave</th><th>Volume BR/mês</th><th>CPC est.</th><th>CPM est.</th><th>Dif. SEO</th><th>Intenção</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>bartender Jundiaí</strong> / open bar Jundiaí<br><span class="pill p-orange">Melhor ROI</span></td><td>~170–320 (local)</td><td>R$ 1,20–2,50</td><td>R$ 10–18</td><td><span class="pill p-baixa">Baixa (10–20)</span></td><td>Transacional local — quem busca isso vai contratar</td></tr>
+<tr><td>2</td><td><strong>drinks para eventos corporativos</strong><br><span class="pill p-orange">Maior ticket</span></td><td>~720</td><td>R$ 3,00–6,00</td><td>R$ 14–24</td><td><span class="pill p-baixa">Baixa (25–35)</span></td><td>Transacional B2B — poucos buscam, mas cada um vale R$ 5–15 mil</td></tr>
+<tr><td>3</td><td>bartender para festa</td><td>~14.800</td><td>R$ 1,80–3,50</td><td>R$ 12–20</td><td><span class="pill p-media">Média (40–50)</span></td><td>Comercial genérica — volume alto, qualificação baixa</td></tr>
+<tr><td>4</td><td>open bar para casamento</td><td>~5.400</td><td>R$ 2,20–4,00</td><td>R$ 13–22</td><td><span class="pill p-media">Média (35–45)</span></td><td>Transacional social</td></tr>
+<tr><td>5</td><td>quanto custa open bar</td><td>~2.900</td><td>R$ 1,50–3,00</td><td>R$ 10–16</td><td><span class="pill p-media">Média (30–40)</span></td><td>Investigativa comercial — ideal para conteúdo e captura de topo</td></tr>
+</tbody>
+</table>
+<div class="card accent"><p style="margin-bottom:0"><strong>Recomendação de alocação:</strong> concentrar Search em <strong>#1 e #2</strong>. São os termos de menor volume e <em>maior</em> retorno — CPC baixo, concorrência baixa e intenção de compra máxima. Os termos #3 e #4 têm volume nacional que não converte para um operador regional e queimam budget. O #5 é conteúdo orgânico (carrossel "quanto custa um open bar em 2026"), não mídia paga.</p></div>
+
+<h3>Custos por plataforma — benchmarks Brasil 2026</h3>
+<table>
+<thead><tr><th>Plataforma</th><th>CPM médio</th><th>CPC médio</th><th>CPL esperado</th><th>Taxa de conversão esperada</th><th>Veredito</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Meta Ads</strong> (IG + FB)<br><em>Click-to-WhatsApp</em></td>
+<td>R$ 10–22<br><span style="color:var(--mut);font-size:12.5px">(serviços locais; Stories/Reels R$ 8–20)</span></td>
+<td>R$ 2,00–5,00<br><span style="color:var(--mut);font-size:12.5px">(prática em CTWA: R$ 1,20–2,20)</span></td>
+<td><strong>R$ 18–25</strong><br><span style="color:var(--mut);font-size:12.5px">Baseline PENSE: R$ 1.000 ≈ 50 conversas</span></td>
+<td>Clique→conversa: 25–35%<br>Conversa→orçamento: 55–65%<br>Orçamento→venda: 18–25%</td>
+<td><span class="pill p-alta">Canal principal</span></td>
+</tr>
+<tr>
+<td><strong>Google Ads</strong><br><em>Search local</em></td>
+<td>R$ 18–35<br><span style="color:var(--mut);font-size:12.5px">(rede de display; Search é CPC)</span></td>
+<td>R$ 1,20–3,50<br><span style="color:var(--mut);font-size:12.5px">(termos locais na ponta baixa)</span></td>
+<td><strong>R$ 25–45</strong><br><span style="color:var(--mut);font-size:12.5px">Serviços profissionais BR: R$ 220–650 (ticket maior)</span></td>
+<td>Clique→lead: 6–10%<br>Lead→venda: <strong>28–35%</strong> (maior de todos)</td>
+<td><span class="pill p-alta">Canal de maior qualidade</span></td>
+</tr>
+<tr>
+<td><strong>YouTube Ads</strong></td>
+<td>R$ 12–28</td>
+<td>CPV R$ 0,06–0,20</td>
+<td>R$ 60–130</td>
+<td>Clique→lead: 2–4%</td>
+<td><span class="pill p-baixa">Fase 3 — remarketing de vídeo apenas</span></td>
+</tr>
+<tr>
+<td><strong>TikTok Ads</strong></td>
+<td>R$ 10–30<br><span style="color:var(--mut);font-size:12.5px">(30–50% abaixo do Meta)</span></td>
+<td>R$ 0,50–3,00</td>
+<td>R$ 15–80</td>
+<td>Clique→lead: 3–6%<br>Lead→venda: 8–12%</td>
+<td><span class="pill p-baixa">Teste na fase 3 — decisor B2B não compra aqui</span></td>
+</tr>
+</tbody>
+</table>
+<p class="note">A quantidade de conversas por real investido no Meta é o número mais confiável da tabela porque vem da operação real da PENSE (R$ 1.000 → ~50 mensagens), não de benchmark publicado. Os demais valores são referências de mercado 2026 e devem ser recalibrados após 30 dias de dados próprios.</p>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7"><span class="n">07</span>📊 Métricas de performance</h2>
+
+<h3>CAC por canal</h3>
+<table>
+<thead><tr><th>Canal</th><th>CAC (mídia)</th><th>CAC total (mídia + gestão rateada)</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Meta Ads — CTWA</td><td><strong>R$ 130–165</strong></td><td>R$ 690–760</td><td>Volume; alimenta o funil inteiro</td></tr>
+<tr><td>Google Search local</td><td><strong>R$ 85–140</strong></td><td>R$ 620–700</td><td>Menor CAC e maior taxa de fechamento</td></tr>
+<tr><td>Indicação / boca a boca</td><td>R$ 0</td><td>R$ 0</td><td>Canal atual — não escala sozinho</td></tr>
+<tr><td>Prospecção ativa B2B (lista + WhatsApp)</td><td>R$ 0 (custo é tempo)</td><td>~R$ 400</td><td>Maior ticket; obrigatório na temporada nov–dez</td></tr>
+</tbody>
+</table>
+
+<h3>Funil de conversão padrão</h3>
+<div class="card">
+<table>
+<thead><tr><th>Etapa</th><th>Taxa</th><th>Volume mensal (cenário realista)</th></tr></thead>
+<tbody>
+<tr><td>Impressões</td><td>—</td><td>~31.000</td></tr>
+<tr><td>Cliques no anúncio</td><td>CTR 0,9–1,4%</td><td>~280–430</td></tr>
+<tr><td>Conversa iniciada no WhatsApp</td><td>25–35% dos cliques</td><td><strong>28 leads</strong></td></tr>
+<tr><td>Lead qualificado (data + local + nº de pessoas)</td><td>70%</td><td>~20</td></tr>
+<tr><td>Orçamento enviado</td><td>85% dos qualificados</td><td>~17</td></tr>
+<tr><td>Evento fechado</td><td><strong>20–25% dos orçamentos</strong></td><td><strong>4 eventos/mês</strong></td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-bottom:0">Conversão global lead→venda: <strong>14%</strong>. Esse é o número a defender. Cada ponto percentual ganho no fechamento vale mais do que qualquer otimização de CPM.</p>
+</div>
+
+<h3>LTV e razão LTV:CAC</h3>
+<div class="grid g4">
+<div class="stat"><div class="l">Ticket médio</div><div class="v">R$ 3.800</div><div class="d">Mix corporativo + social</div></div>
+<div class="stat"><div class="l">Eventos por cliente</div><div class="v">1,8</div><div class="d">Corporativo recorre; social não</div></div>
+<div class="stat"><div class="l">LTV (receita)</div><div class="v">R$ 6.840</div><div class="d">Margem de contribuição ~45% → R$ 3.078</div></div>
+<div class="stat"><div class="l">LTV : CAC</div><div class="v">9,6 : 1</div><div class="d">Sobre margem: <strong>4,3 : 1</strong> — saudável (referência ≥ 3:1)</div></div>
+</div>
+
+<h3>ROI esperado por canal (12 meses)</h3>
+<table>
+<thead><tr><th>Canal</th><th>ROAS (receita/mídia)</th><th>ROI sobre margem</th><th>Payback</th></tr></thead>
+<tbody>
+<tr><td>Google Search local</td><td><strong>18–28x</strong></td><td>380–580%</td><td>1º evento fechado</td></tr>
+<tr><td>Meta Ads CTWA</td><td><strong>14–22x</strong></td><td>290–450%</td><td>1º evento fechado</td></tr>
+<tr><td>Remarketing (Meta + YouTube)</td><td>25–40x</td><td>—</td><td>Imediato (base já aquecida)</td></tr>
+<tr><td>TikTok (teste)</td><td>4–9x</td><td>Ainda não mensurável</td><td>90 dias</td></tr>
+</tbody>
+</table>
+<p class="note">ROAS aparentemente altos são normais em serviço local de ticket alto com mídia baixa (R$ 500/mês contra ticket de R$ 3.800 — um único evento fechado já paga 7 meses de mídia). O número que importa para decisão de escala não é o ROAS: é o <strong>ROI sobre margem incluindo o fee de gestão</strong>, na seção 12.</p>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8"><span class="n">08</span>🗣️ Voz do mercado</h2>
+
+<h3>3 principais objeções e como contorná-las</h3>
+
+<div class="card bad">
+<h4 style="margin-top:0">Objeção 1 — "Achei mais barato, o outro cobra R$ 15 por pessoa"</h4>
+<p><strong>O que está por trás:</strong> ela não sabe comparar. R$ 15 e R$ 40 parecem o mesmo serviço porque ninguém itemizou.</p>
+<p style="margin-bottom:0"><strong>Contorno — reancoragem por escopo, nunca por desconto:</strong> "O que está incluso nos R$ 15? Pergunto porque no nosso está: destilado, gelo, copo, sucos, xarope, equipe uniformizada, balcão montado, cardápio impresso com a identidade da sua empresa, nota fiscal e o vídeo do bar entregue depois. Se o outro cobra R$ 15 e a bebida é por sua conta, o custo final fica maior — e a responsabilidade de comprar, transportar e devolver sobra fica com você." Fechar com o cálculo do custo total, não com abatimento.</p>
+</div>
+
+<div class="card bad">
+<h4 style="margin-top:0">Objeção 2 — "A gente compra a bebida e o buffet/os garçons servem"</h4>
+<p><strong>O que está por trás:</strong> parece economia de 50% e é a rota-padrão do mercado.</p>
+<p style="margin-bottom:0"><strong>Contorno — trazer o custo oculto para a mesa:</strong> sobra e perda média de 25–30% na compra própria; gelo, copo e insumo que ninguém lembra de orçar; garçom a R$ 140/diária que serve mas não faz drink; e o mais caro de todos — <em>alguém da empresa vira operador do bar no dia</em>. Fechar com: "Você quer estar resolvendo bebida no seu evento ou circulando com a diretoria?"</p>
+</div>
+
+<div class="card bad">
+<h4 style="margin-top:0">Objeção 3 — "Preciso de nota fiscal / o financeiro não aprova fornecedor sem CNPJ"</h4>
+<p><strong>O que está por trás:</strong> não é objeção — <strong>é um filtro de eliminação</strong>. E é onde 80% da concorrência regional morre (46,3% das empresas de Jundiaí são MEI).</p>
+<p style="margin-bottom:0"><strong>Contorno — transformar em argumento de abertura, não de defesa:</strong> essa informação não deve esperar a objeção. Deve estar no primeiro carrossel, na bio e na primeira mensagem do WhatsApp: <em>"CNPJ, NF-e, contrato e equipe registrada. Fornecedor homologável."</em> É a vantagem competitiva mais barata que a Drinks Camargo tem e hoje ela não está sendo usada.</p>
+</div>
+
+<h3>Linguagem específica do mercado</h3>
+<div class="grid g2">
+<div class="card">
+<h4 style="margin-top:0">Termos que o cliente usa</h4>
+<p style="margin-bottom:0">open bar · welcome drink · coquetelaria autoral · mixologia · drink personalizado / signature drink · mocktail · bar sem álcool · consignação · ilha de caipirinha · "por pessoa" · sinal / entrada · taxa de deslocamento · cardápio personalizado · bartender vs. barman · homologação de fornecedor · NF-e</p>
+</div>
+<div class="card">
+<h4 style="margin-top:0">Gatilhos que funcionam</h4>
+<p style="margin-bottom:0"><strong>Prova social:</strong> "+X eventos desde 2016" · logos de clientes · depoimento em vídeo<br><strong>Escassez real:</strong> "restam 3 datas em dezembro" (verdadeiro, não inventado)<br><strong>Autoridade:</strong> "10 anos" · "atendemos Volkswagen" · "fornecedor homologado"<br><strong>Segurança:</strong> "contrato, NF-e e equipe registrada"<br><strong>Especificidade:</strong> "montamos 1h antes" · "entrega do vídeo em 5 dias"</p>
+</div>
+</div>
+<p class="note"><strong>Evitar:</strong> "somos apaixonados pelo que fazemos", "transformamos momentos em memórias", "atendimento diferenciado" — toda a concorrência usa e nenhuma dessas frases diferencia nada. A Peracini literalmente vende "atendimento humanizado". Repetir isso é competir no terreno dela.</p>
+
+<h3>3 crenças limitantes comuns</h3>
+<ol>
+<li><strong>Do mercado:</strong> "Bar em evento é commodity — muda só o preço." <em>Quebra:</em> mostrar o mesmo serviço sendo vendido a R$ 15 e a R$ 80 no mesmo estado. A variável não é a bebida, é o que vem junto.</li>
+<li><strong>Do decisor corporativo:</strong> "Bar com álcool em evento de empresa dá problema de RH." <em>Quebra:</em> a linha Bar Zero elimina a objeção antes dela aparecer — e ainda é o produto de maior margem.</li>
+<li><strong>Do próprio Leandro</strong> — e essa é a mais cara das três: <div class="quote" style="margin:10px 0 0">"Eu vendo mais a qualidade aqui… porém eu prezo muito isso e acaba que as outras coisas vai ficando de lado."<cite>Leandro — onboarding, 12:54</cite></div><p style="margin:10px 0 0"><em>Quebra:</em> qualidade que ninguém vê não é qualidade — é custo. Enquanto a foto do drink for ruim, o mercado vai precificar o produto pela foto, não pelo sabor. Essa crença é a que está travando o preço em R$ 28/pessoa.</p></li>
+</ol>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9"><span class="n">09</span>📊 Histórico de lançamentos</h2>
+
+<h3>Case de sucesso 1 — Pepper Drinks (São Paulo)</h3>
+<div class="card ok">
+<div class="grid g4" style="margin-top:0">
+<div class="stat"><div class="l">Anos</div><div class="v">18</div></div>
+<div class="stat"><div class="l">Eventos</div><div class="v">+6.500</div></div>
+<div class="stat"><div class="l">Marcas atendidas</div><div class="v">+100</div></div>
+<div class="stat"><div class="l">Ticket</div><div class="v">R$ 40–80</div><div class="d">por pessoa</div></div>
+</div>
+<p><strong>O que fizeram:</strong> criaram uma página exclusiva de corporativo, separada do social. Substituíram fotos bonitas por <em>logos de clientes</em> (Google, Itaú, Volkswagen, Nike, Natura, Santander, IBM). Transformaram burocracia em argumento de venda: NF-e, fornecedores homologados, rastreabilidade e lacre original. E mudaram o discurso de "servimos bebida" para "o bar é o ponto de encontro que gera networking e reforça a identidade da marca".</p>
+<p style="margin-bottom:0"><strong>Números que importam:</strong> mesma operação física da Drinks Camargo, cobrando <strong>43% a 186% mais por pessoa</strong>. Não é uma diferença de custo — é uma diferença de comunicação.</p>
+</div>
+
+<h3>Case de sucesso 2 — Peracini Drinks (Jundiaí)</h3>
+<div class="card ok">
+<div class="grid g4" style="margin-top:0">
+<div class="stat"><div class="l">Avaliação</div><div class="v">4,9★</div></div>
+<div class="stat"><div class="l">Reviews</div><div class="v">42</div></div>
+<div class="stat"><div class="l">Prêmios seguidos</div><div class="v">2019–26</div></div>
+<div class="stat"><div class="l">Custo da estratégia</div><div class="v">~R$ 0</div></div>
+</div>
+<p style="margin-bottom:0"><strong>O que fizeram:</strong> acumularam avaliação em marketplace de nicho de forma sistemática, ano após ano, sem investir em mídia. Resultado: são o primeiro nome que aparece quando alguém procura open bar em Jundiaí, e ganharam o selo do Casamentos.com.br sete anos consecutivos. <strong>Lição direta e replicável:</strong> pedir avaliação depois de cada evento custa zero e é o ativo de marketing mais duradouro do segmento. A Drinks Camargo tem 10 anos de eventos e nenhuma avaliação pública — é dinheiro deixado na mesa desde 2016.</p>
+</div>
+
+<h3>Fracasso notável — o chatbot que nunca rodou</h3>
+<div class="card bad">
+<div class="quote" style="border-color:var(--bad);background:rgba(255,92,92,.05);margin-top:0">"Eu até paguei um negócio desse aí, só que eu não configurei… o cara mandou um book lá com 100 folhas, eu falei: nossa velho, esquece. Aí depois disso morreu."<cite>Leandro — onboarding, 44:12 · investimento de ~R$ 300, retorno zero</cite></div>
+<h4>3 lições</h4>
+<ol style="margin-bottom:0">
+<li><strong>Ferramenta sem implementação assistida tem 100% de desperdício.</strong> Não foi o produto que falhou — foi a ausência de alguém para configurar. Aplicação imediata: nada nesta estratégia pode depender do Leandro executar sozinho uma tarefa técnica. O fluxo de WhatsApp, a BM, o pixel e a página do Facebook precisam ser entregues configurados.</li>
+<li><strong>Complexidade mata adoção.</strong> Um manual de 100 páginas para um operador que passa o dia atrás de um balcão é o mesmo que não entregar nada. Toda entrega precisa caber em uma tela de celular.</li>
+<li><strong>Dez anos sem tráfego pago é o custo de oportunidade real.</strong> Não houve um lançamento fracassado — houve <em>ausência de lançamento</em>. O risco maior desta operação nunca foi gastar errado; foi continuar não gastando.</li>
+</ol>
+</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10"><span class="n">10</span>💸 Análise de preços</h2>
+
+<h3>Faixas de preço mapeadas</h3>
+<table>
+<thead><tr><th>Faixa</th><th>Preço/pessoa</th><th>Pacote fechado</th><th>Quem está aqui</th><th>Perfil de cliente</th><th>Margem</th></tr></thead>
+<tbody>
+<tr><td><span class="pill p-baixa">Low ticket</span></td><td>R$ 10–20</td><td>R$ 500–1.500</td><td>Bartender Festas (R$ 10) · Peracini entrada (R$ 15) · Freitas Midia (R$ 18)</td><td>Aniversário, festa pequena, cliente que decide por preço</td><td>15–25%</td></tr>
+<tr><td><span class="pill p-media">Mid ticket</span></td><td>R$ 25–45</td><td>R$ 1.800–5.000</td><td>Rothie (R$ 25) · Prime (R$ 40) · <strong>Drinks Camargo hoje: R$ 28</strong></td><td>Casamento médio, corporativo pequeno/médio</td><td>35–45%</td></tr>
+<tr><td><span class="pill p-alta">High ticket</span></td><td>R$ 50–80</td><td>R$ 6.000–20.000</td><td>Pepper Drinks (R$ 40–80)</td><td>Corporativo de marca, convenção, lançamento de produto</td><td>50–60%</td></tr>
+</tbody>
+</table>
+
+<div class="card accent">
+<h4 style="margin-top:0">Onde a Drinks Camargo está — e o tamanho do upside</h4>
+<div class="calc">Referência declarada pelo Leandro: evento de 250+ pessoas por, no mínimo, R$ 7.000
+R$ 7.000 ÷ 250 pessoas = <strong>R$ 28 por pessoa</strong>
+
+Pepper Drinks, mesmo serviço, 150 convidados ......... R$ 40 a 80 / pessoa
+Prime Coquetelaria, mesma cidade (Jundiaí) .......... R$ 40 / pessoa
+
+Upside de precificação: <strong>+43% a +186%</strong></div>
+<p style="margin-bottom:0">A Drinks Camargo está precificada como <em>low-mid</em> operando com estrutura de <em>mid-high</em>. Um aumento para R$ 38–42/pessoa no corporativo não exige nenhuma mudança operacional — exige portfólio visual, NF-e explícita e o drink autoral. Nesse patamar, o mesmo evento de 250 pessoas passa de R$ 7.000 para R$ 9.500–10.500.</p>
+</div>
+
+<h3>Elasticidade e sensibilidade a preço</h3>
+<div class="grid g2">
+<div class="card warn">
+<h4 style="margin-top:0">Social — elasticidade ALTA</h4>
+<p style="margin-bottom:0">A noiva paga do próprio bolso, compara em marketplace e tem orçamento fechado. Uma variação de 20% no preço muda a decisão. <strong>Não é possível ganhar dinheiro brigando aqui</strong> — a Bartender Festas cobra R$ 10 e sempre haverá alguém cobrando R$ 8. Recomendação: manter presença, não perseguir volume, nunca dar desconto — dar <em>bônus</em>.</p>
+</div>
+<div class="card ok">
+<h4 style="margin-top:0">Corporativo — elasticidade BAIXA</h4>
+<p style="margin-bottom:0">Quem decide não paga do próprio bolso, trabalha com orçamento já aprovado e é avaliado por risco, não por economia. O bar é 4–8% do custo por convidado num evento que já custa R$ 800–1.500/pessoa. Dobrar o preço do bar mexe ~4% no orçamento total dela. <strong>Ela pagará o dobro por metade do risco.</strong></p>
+</div>
+</div>
+
+<h3>Sweet spot recomendado</h3>
+<table>
+<thead><tr><th>Produto</th><th>Preço</th><th>Racional</th></tr></thead>
+<tbody>
+<tr><td><strong>Bar Corporativo Assinado</strong> (4h)</td><td><strong>R$ 38–48/pessoa</strong><br>piso de R$ 4.200</td><td>Abaixo da Pepper (mantém competitividade regional), acima de toda a concorrência local (sustenta o posicionamento). Piso protege eventos pequenos.</td></tr>
+<tr><td><strong>Bar Zero</strong> (sem álcool, 4h)</td><td><strong>R$ 30–38/pessoa</strong></td><td>Preço menor, <strong>margem maior</strong> (insumo sem destilado). Cliente percebe economia; a operação ganha ponto percentual de margem.</td></tr>
+<tr><td><strong>Casamento</strong> (5h)</td><td><strong>R$ 32–40/pessoa</strong><br>mín. 100 convidados</td><td>Acima da Peracini, justificado por escopo itemizado e drink autoral. Mínimo de convidados filtra o cliente de preço.</td></tr>
+<tr><td><strong>Pacote fechado</strong> — até 60 pessoas</td><td><strong>R$ 2.800</strong></td><td>Espelha a lógica da Drink Bartenders (R$ 1.799,90 em SP). Preço publicado qualifica lead e economiza horas de atendimento.</td></tr>
+</tbody>
+</table>
+<div class="card warn"><p style="margin-bottom:0"><strong>Sobre a tabela de preços na bio do Instagram:</strong> a recomendação dada no onboarding se mantém e é importante — <strong>tirar</strong>. Preço exposto sem escopo ao lado gera comparação direta com quem cobra R$ 10 e elimina a conversa antes dela começar. O preço entra depois do briefing (data, local, nº de pessoas, tipo de evento), quando já existe valor construído. A única exceção é o pacote fechado de 60 pessoas, que serve como âncora e filtro — e vem sempre acompanhado da lista completa do que inclui.</p></div>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11"><span class="n">11</span>🚀 Estratégia de aquisição</h2>
+
+<h3>Mix ideal de canais</h3>
+<table>
+<thead><tr><th>Canal</th><th>Fase 1<br>Pré (mês 1–2)</th><th>Fase 2<br>Lançamento (mês 3–5)</th><th>Fase 3<br>Escala (mês 6–12)</th><th>Papel</th></tr></thead>
+<tbody>
+<tr><td><strong>Meta Ads</strong> — reconhecimento</td><td><strong>100%</strong></td><td>15%</td><td>10%</td><td>Aquecer conta, construir público, ganhar seguidor real</td></tr>
+<tr><td><strong>Meta Ads</strong> — click-to-WhatsApp</td><td>—</td><td><strong>50%</strong></td><td><strong>45%</strong></td><td>Motor de volume de leads</td></tr>
+<tr><td><strong>Google Search</strong> local</td><td>—</td><td><strong>25%</strong></td><td><strong>25%</strong></td><td>Maior taxa de fechamento; captura intenção ativa</td></tr>
+<tr><td><strong>Remarketing</strong> (Meta + YouTube)</td><td>—</td><td>10%</td><td>10%</td><td>Recuperar orçamento não respondido — barato e decisivo</td></tr>
+<tr><td><strong>TikTok</strong> (teste)</td><td>—</td><td>—</td><td>10%</td><td>Teste controlado; corta se CPL &gt; R$ 45 em 30 dias</td></tr>
+</tbody>
+</table>
+
+<h3>Budget por fase</h3>
+<div class="grid g3">
+<div class="card">
+<h4 style="margin-top:0">Fase 1 · Pré-lançamento <span class="pill p-orange">set/2026</span></h4>
+<p><strong>Mídia: R$ 300–500/mês</strong><br>Gestão: R$ 2.000/mês</p>
+<ul style="margin-bottom:0">
+<li>Campanha de reconhecimento (única)</li>
+<li>3 posts/semana com as 3 linhas editoriais: informativo, entretenimento, conversão</li>
+<li>Captação: 1 diária de gravação → 4 vídeos + banco de fotos</li>
+<li>Bio, 3 fixados e identidade visual (preto e laranja) refeitos</li>
+</ul>
+<p class="note" style="margin-bottom:0"><strong>Meta:</strong> conta aquecida, 20+ peças de portfólio, zero venda esperada por mídia. Vendas vêm da prospecção ativa.</p>
+</div>
+<div class="card accent">
+<h4 style="margin-top:0">Fase 2 · Lançamento <span class="pill p-orange">out–dez/2026</span></h4>
+<p><strong>Mídia: R$ 500–800/mês</strong><br>Gestão: R$ 2.000/mês</p>
+<ul style="margin-bottom:0">
+<li>CTWA com oferta de temporada corporativa</li>
+<li>Google Search em "bartender Jundiaí" e "open bar corporativo Jundiaí"</li>
+<li>Remarketing para quem viu vídeo &gt;50% e não chamou</li>
+<li>Prospecção ativa nas 200 maiores empresas da RMJ</li>
+</ul>
+<p class="note" style="margin-bottom:0"><strong>Meta:</strong> 22–28 leads/mês · 3–4 eventos/mês · fechar a temporada nov–dez.</p>
+</div>
+<div class="card">
+<h4 style="margin-top:0">Fase 3 · Pós/Escala <span class="pill p-orange">jan–ago/2027</span></h4>
+<p><strong>Mídia: R$ 1.000–1.500/mês</strong><br>Gestão: R$ 2.000/mês</p>
+<ul style="margin-bottom:0">
+<li>Escalar o que provou CPL &lt; R$ 30</li>
+<li>Campanha de reativação da base de clientes corporativos</li>
+<li>Pingo Slash entra com verba própria (R$ 300) na mesma BM</li>
+<li>Teste TikTok com corte em 30 dias</li>
+</ul>
+<p class="note" style="margin-bottom:0"><strong>Meta:</strong> 40–50 leads/mês · 6–8 eventos/mês · ticket médio ≥ R$ 4.300.</p>
+</div>
+</div>
+
+<h3>CPL esperado por canal</h3>
+<table>
+<thead><tr><th>Canal</th><th>CPL fase 2</th><th>CPL fase 3 (otimizado)</th><th>Leads/mês com R$ 500</th></tr></thead>
+<tbody>
+<tr><td>Meta Ads CTWA</td><td>R$ 20–28</td><td><strong>R$ 14–20</strong></td><td>18–25</td></tr>
+<tr><td>Google Search local</td><td>R$ 28–45</td><td><strong>R$ 20–32</strong></td><td>11–18</td></tr>
+<tr><td>Remarketing</td><td>R$ 8–15</td><td>R$ 6–12</td><td>—</td></tr>
+<tr><td>TikTok</td><td>—</td><td>R$ 25–60</td><td>8–20</td></tr>
+</tbody>
+</table>
+
+<div class="card warn">
+<h4 style="margin-top:0">Ponto de atenção operacional levantado pelo próprio cliente</h4>
+<div class="quote" style="margin-top:0">"Começa a chegar um monte de lead e eu não consegui dar atenção — aí é jogar dinheiro fora também."<cite>Leandro — onboarding, 33:41</cite></div>
+<p style="margin-bottom:0">A preocupação é legítima e é o principal risco de execução. Mitigação: começar em R$ 500 (não R$ 1.000), com fluxo de qualificação de <strong>4 perguntas fixas</strong> no WhatsApp Business (data · local · nº de pessoas · tipo de evento) e respostas rápidas salvas. Só escalar a verba quando o tempo de primeira resposta estiver abaixo de 2 horas de forma consistente. <strong>Lead não respondido em 24h converte 6x menos.</strong></p>
+</div>
+
+<!-- ============ 12 ============ -->
+<h2 id="s12"><span class="n">12</span>📈 Projeções — 12 meses</h2>
+<p class="lead">Receita <strong>incremental de marketing</strong> (não inclui o faturamento atual por indicação). Investimento total = gestão R$ 2.000/mês + mídia.</p>
+
+<table>
+<thead><tr><th>Métrica</th><th>Conservador</th><th>Realista</th><th>Otimista</th></tr></thead>
+<tbody>
+<tr><td>Leads/mês</td><td>20</td><td><strong>28</strong></td><td>45</td></tr>
+<tr><td>Leads no período</td><td>240</td><td><strong>336</strong></td><td>540</td></tr>
+<tr><td><strong>Taxa de conversão lead→venda</strong></td><td><strong>10%</strong></td><td><strong>14%</strong></td><td><strong>17%</strong></td></tr>
+<tr><td>Eventos fechados</td><td>24</td><td><strong>47</strong></td><td>92</td></tr>
+<tr><td>Ticket médio</td><td>R$ 3.200</td><td>R$ 3.800</td><td>R$ 4.300</td></tr>
+<tr><td><strong>Faturamento projetado</strong></td><td><strong>R$ 76.800</strong></td><td><strong>R$ 178.752</strong></td><td><strong>R$ 394.740</strong></td></tr>
+<tr><td>Investimento total (12m)</td><td>R$ 30.000</td><td>R$ 30.000</td><td>R$ 36.000</td></tr>
+<tr><td>Margem de contribuição (45%)</td><td>R$ 34.560</td><td>R$ 80.438</td><td>R$ 177.633</td></tr>
+<tr><td><strong>ROI sobre receita</strong></td><td>156%</td><td><strong>496%</strong></td><td>997%</td></tr>
+<tr><td><strong>ROI sobre margem</strong> <span class="pill p-orange">número honesto</span></td><td><strong>15%</strong></td><td><strong>168%</strong></td><td><strong>393%</strong></td></tr>
+<tr><td>ROAS (receita ÷ mídia)</td><td>12,8x</td><td>29,8x</td><td>32,9x</td></tr>
+</tbody>
+</table>
+
+<div class="grid g3">
+<div class="card warn"><h4 style="margin-top:0">Conservador</h4><p style="margin-bottom:0">Paga o investimento e sobra pouco. <strong>É o piso, não o alvo.</strong> Se o resultado ficar aqui aos 6 meses, a causa provável é tempo de resposta ao lead ou ausência de portfólio visual — não a mídia.</p></div>
+<div class="card ok"><h4 style="margin-top:0">Realista <span class="pill p-orange">alvo</span></h4><p style="margin-bottom:0">R$ 178,7 mil incrementais, com <strong>R$ 80 mil concentrados em nov–dez</strong> — exatamente a meta que o Leandro declarou. ROI de 168% sobre margem real. Este é o cenário de contrato.</p></div>
+<div class="card ok"><h4 style="margin-top:0">Otimista</h4><p style="margin-bottom:0">Exige elevar mídia para R$ 1.000–1.500 a partir do mês 4 <strong>e</strong> aumentar a equipe operacional. Aqui o gargalo deixa de ser lead e passa a ser capacidade de entrega.</p></div>
+</div>
+
+<div class="card accent">
+<h4 style="margin-top:0">Ponto de equilíbrio</h4>
+<div class="calc">Investimento mensal total ......................... R$ 2.500
+Ticket médio ..................................... R$ 3.800
+Margem de contribuição por evento (45%) .......... R$ 1.710
+
+<strong>Break-even = 1,46 evento por mês</strong>
+
+Cenário realista projeta 3,9 eventos/mês → margem de segurança de 2,7x</div>
+<p style="margin-bottom:0">Traduzindo para a pergunta que o Leandro fez no onboarding ("quantas festas tenho que fechar para sobrar R$ 1.000?"): <strong>uma festa e meia por mês paga tudo</strong> — gestão, mídia e ainda sobra. A partir do segundo evento, é lucro.</p>
+</div>
+
+<!-- ============ 13 ============ -->
+<h2 id="s13"><span class="n">13</span>🎁 Bônus e garantias</h2>
+
+<h3>3 bônus de alto valor percebido</h3>
+<table>
+<thead><tr><th>#</th><th>Bônus</th><th>Valor percebido</th><th>Custo real</th><th>Alavancagem</th><th>Por que funciona</th></tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Drink Assinatura</strong> — coquetel autoral criado com o nome e a identidade visual da empresa (ou dos noivos), com cardápio impresso personalizado</td>
+<td>R$ 800</td>
+<td>~R$ 120</td>
+<td><strong>6,7x</strong></td>
+<td>Ataca direto o sonho não verbalizado do avatar: o detalhe que faz alguém comentar o nome dela. É também o item mais fotografado do evento — vira conteúdo sozinho.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Estação Bar Zero</strong> — linha de 4 mocktails autorais inclusa sem custo adicional</td>
+<td>R$ 1.200</td>
+<td>~R$ 250</td>
+<td><strong>4,8x</strong></td>
+<td>Elimina a objeção de RH antes dela aparecer, atende os 64% que não bebem e — o detalhe que importa — <strong>tem margem maior que o drink alcoólico</strong>. O "brinde" aumenta a lucratividade.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Kit Registro</strong> — cobertura audiovisual do bar por 2h, entrega de 15 fotos tratadas e 3 reels em até 5 dias úteis</td>
+<td>R$ 900</td>
+<td>~R$ 350</td>
+<td><strong>2,6x</strong></td>
+<td>Ganho duplo e raro: entrega ao cliente o que ele mais quer (material para postar) e resolve, de graça, o maior gargalo do Leandro — não ter foto de evento. Cada evento vendido passa a alimentar o próximo.</td>
+</tr>
+</tbody>
+</table>
+<div class="calc">Valor percebido total dos bônus .................. R$ 2.900
+Custo real total ................................. R$   720
+<strong>Alavancagem média: 4,0x</strong>  ·  Impacto na margem do pacote de R$ 4.200: −17 p.p. de custo, +R$ 2.900 de valor percebido</div>
+
+<h3>Garantia ideal</h3>
+<div class="card ok">
+<h4 style="margin-top:0">🥃 "Garantia Copo Cheio"</h4>
+<p><strong>A promessa:</strong> "Se a bebida acabar antes do fim do contrato, ou se a fila do bar passar de 5 minutos em qualquer momento do evento, devolvemos 20% do valor do contrato. Sem discussão."</p>
+<h4>Por que esta e não outra</h4>
+<ul>
+<li><strong>Ataca o medo #1 do avatar</strong> (fornecedor falhar no dia), que é maior que a objeção de preço.</li>
+<li><strong>Risco operacional baixíssimo:</strong> as duas variáveis dependem de dimensionamento de insumo e equipe — coisas que o Leandro controla e já faz bem há 10 anos.</li>
+<li><strong>É mensurável e verificável</strong> — não é "satisfação garantida", que ninguém acredita. Cláusula objetiva passa credibilidade B2B.</li>
+<li><strong>Nenhum concorrente da região oferece garantia de qualquer tipo.</strong> É diferenciação a custo praticamente zero.</li>
+</ul>
+<p style="margin-bottom:0"><strong>Formalização:</strong> cláusula no contrato, print da cláusula no carrossel de vendas e menção na primeira mensagem do WhatsApp. Uma garantia que não é comunicada não vende nada.</p>
+</div>
+
+<!-- ============ 14 ============ -->
+<h2 id="s14"><span class="n">14</span>🎯 Síntese estratégica</h2>
+
+<div class="card accent">
+<h4 style="margin-top:0">Big Idea</h4>
+<p style="font-size:23px;font-weight:800;color:var(--orange);margin:6px 0 10px;line-height:1.25">"O evento acaba. O bar fica na lembrança."</p>
+<p style="margin-bottom:0">A ideia central é reposicionar o bar de <em>item de custo</em> para <em>o lugar onde o evento acontece</em>. Todo mundo passa no bar. É onde as pessoas conversam, tiram foto e decidem se o evento foi bom. Vender isso — e não bebida — é o que separa R$ 28 de R$ 48 por pessoa.</p>
+</div>
+
+<div class="card accent">
+<h4 style="margin-top:0">Promessa principal</h4>
+<p style="font-size:17px;margin-bottom:0">"Bar corporativo completo em 4 horas: equipe uniformizada, estrutura montada 1 hora antes, um drink autoral criado com a identidade da sua empresa, linha sem álcool inclusa, nota fiscal — e o vídeo do seu evento na sua mão em 5 dias. Se a bebida acabar ou a fila passar de 5 minutos, devolvemos 20%."</p>
+</div>
+
+<div class="card accent">
+<h4 style="margin-top:0">Mecanismo único de entrega — <span style="color:var(--orange)">Método BAR 360</span></h4>
+<div class="grid g3" style="margin-bottom:0">
+<div class="stat"><div class="l">B — Briefing</div><div class="d" style="margin-top:8px">4 perguntas em 3 minutos (data · local · nº de pessoas · tipo de evento) e criação do drink autoral com a identidade da marca. O cliente explica uma vez só.</div></div>
+<div class="stat"><div class="l">A — Alta Operação</div><div class="d" style="margin-top:8px">Montagem 1h antes, equipe uniformizada, insumo com procedência e lacre, linha Bar Zero inclusa, NF-e e contrato.</div></div>
+<div class="stat"><div class="l">R — Registro</div><div class="d" style="margin-top:8px">Cobertura audiovisual do bar, 15 fotos e 3 reels entregues em 5 dias úteis. O cliente sai com conteúdo, não só com a conta paga.</div></div>
+</div>
+</div>
+
+<h3>Provas de conceito necessárias — checklist de produção</h3>
+<table>
+<thead><tr><th>Prova</th><th>Como obter</th><th>Prazo</th><th>Prioridade</th></tr></thead>
+<tbody>
+<tr><td><strong>Portfólio de 10 eventos grandes</strong></td><td>Contatar os clientes dos últimos 10 eventos e pedir as fotos que <em>eles</em> tiraram (o próprio Leandro já identificou que fazem isso) + 1 diária de captação em estúdio</td><td>15 dias</td><td><span class="pill p-alta">Crítica</span></td></tr>
+<tr><td><strong>3 depoimentos em vídeo</strong> — 1 corporativo, 1 casamento, 1 debutante</td><td>WhatsApp com roteiro de 3 perguntas; gravação de celular é suficiente e até mais crível</td><td>20 dias</td><td><span class="pill p-alta">Crítica</span></td></tr>
+<tr><td><strong>Autorização de uso da marca Volkswagen</strong></td><td>Pedir autorização formal ao contato da VW Jundiaí. É o ativo de autoridade mais forte que existe hoje e não está sendo usado</td><td>30 dias</td><td><span class="pill p-alta">Crítica</span></td></tr>
+<tr><td><strong>Contador de eventos</strong> — "+X eventos desde 2016"</td><td>Levantar histórico real na agenda/planilha. Número específico vale mais que "anos de experiência"</td><td>7 dias</td><td><span class="pill p-media">Alta</span></td></tr>
+<tr><td><strong>Print de NF-e e cláusula de contrato</strong></td><td>Já existe — basta fotografar e usar como peça de conteúdo</td><td>3 dias</td><td><span class="pill p-media">Alta</span></td></tr>
+<tr><td><strong>Primeiras 10 avaliações públicas</strong></td><td>Google Meu Negócio + Casamentos.com.br: pedir a cada evento entregue. Copiar o que a Peracini faz há 7 anos</td><td>Contínuo</td><td><span class="pill p-media">Alta</span></td></tr>
+</tbody>
+</table>
+
+<h3>Meta SMART</h3>
+<div class="card ok">
+<p style="font-size:16.5px"><strong>Elevar a Drinks Camargo de 0 leads digitais para 28 leads qualificados por mês e gerar R$ 178.752 em contratos incrementais entre 01/09/2026 e 31/08/2027</strong>, com investimento de R$ 2.500/mês (R$ 2.000 de gestão + R$ 500 de mídia), sendo <strong>R$ 80.000 concentrados na temporada nov–dez/2026</strong>, e elevando o ticket médio corporativo de R$ 28 para R$ 38 por pessoa até 31/12/2026.</p>
+<table style="margin-bottom:0">
+<tbody>
+<tr><td style="width:130px"><strong>S — Específica</strong></td><td>28 leads/mês, 47 eventos, ticket de R$ 38/pessoa no corporativo</td></tr>
+<tr><td><strong>M — Mensurável</strong></td><td>Leads no WhatsApp Business · orçamentos enviados · contratos assinados · ticket médio · CPL · tempo de primeira resposta</td></tr>
+<tr><td><strong>A — Atingível</strong></td><td>Break-even em 1,46 evento/mês. O mercado corporativo da RMJ comporta R$ 17 mi/ano e a meta representa 5% do SAM.</td></tr>
+<tr><td><strong>R — Relevante</strong></td><td>Corresponde exatamente à meta declarada pelo cliente (R$ 80 mil na temporada) e resolve a dependência de indicação, que é o risco estrutural do negócio.</td></tr>
+<tr><td><strong>T — Temporal</strong></td><td>01/09/2026 a 31/08/2027, com checkpoint obrigatório em <strong>31/10/2026</strong> (fecha a janela de venda da temporada) e revisão trimestral</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============ 15 ============ -->
+<h2 id="s15"><span class="n">15</span>💡 Plano de ação — 7 próximos passos</h2>
+<p class="lead">Ordenados por impacto sobre a temporada nov–dez, que é a receita que está em jogo agora.</p>
+
+<ol class="steps">
+<li>
+<h4 style="margin-top:0">Reposicionar o Instagram — Semana 1</h4>
+<p style="margin-bottom:6px">Refazer bio no formato <strong>promessa → autoridade → CTA</strong>: <em>"Bar completo para eventos corporativos e casamentos · +X eventos desde 2016 · CNPJ e NF-e · Orçamento no link abaixo"</em>. Trocar o Linktree por link direto de WhatsApp com mensagem pré-preenchida. Montar os 3 posts fixados: <strong>quem sou eu · o que eu faço · o que eu vendo</strong>. Aplicar preto e laranja como identidade. <strong>Remover a tabela de preços da bio.</strong></p>
+<p class="note" style="margin-bottom:0"><strong>Responsável:</strong> PENSE · <strong>Impacto:</strong> todo tráfego pago cai aqui — sem isso, o resto é dinheiro jogado fora.</p>
+</li>
+<li>
+<h4 style="margin-top:0">Diária de captação — Semana 1 e 2</h4>
+<p style="margin-bottom:6px">Uma diária de gravação com 4 vídeos + banco de 30 fotos. Priorizar: preparo do drink em close com som (o formato de vídeo de comida que performa), montagem do bar, drink autoral com identidade de marca e um take de depoimento. Em paralelo, resgatar as fotos dos últimos 10 eventos com os próprios clientes.</p>
+<p class="note" style="margin-bottom:0"><strong>Responsável:</strong> PENSE + Leandro · <strong>Local:</strong> o espaço na casa do pai já mencionado serve — não gastar com montagem antes de validar o enquadramento.</p>
+</li>
+<li>
+<h4 style="margin-top:0">Infraestrutura digital — Semana 2</h4>
+<p style="margin-bottom:6px">Criar página do Facebook da Drinks Camargo (não existe), configurar Business Manager, vincular o WhatsApp Business ao número novo separado do pessoal, instalar pixel, montar catálogo de serviços e salvar as <strong>4 perguntas de qualificação</strong> como respostas rápidas.</p>
+<p class="note" style="margin-bottom:0"><strong>Responsável:</strong> PENSE — entregar <em>configurado</em>, não documentado. É a lição direta do chatbot de R$ 300.</p>
+</li>
+<li>
+<h4 style="margin-top:0">Aquecimento — Semana 3</h4>
+<p style="margin-bottom:6px">Campanha de reconhecimento com R$ 300 para público local de 25–45 anos na RMJ, mais interesses de eventos corporativos e RH. Iniciar os 3 posts semanais nas três linhas editoriais (informativo · entretenimento · conversão), publicando nas janelas de pico: terça a quinta 11h–13h e 18h–20h para o corporativo; sexta a domingo 17h–21h para o social.</p>
+<p class="note" style="margin-bottom:0"><strong>Meta:</strong> conta aquecida e público de remarketing formado antes do primeiro real gasto em conversão.</p>
+</li>
+<li>
+<h4 style="margin-top:0">Ligar a conversão — Semana 4 e 5</h4>
+<p style="margin-bottom:6px">Campanha click-to-WhatsApp com R$ 500/mês e oferta de temporada: <em>"Confraternização de fim de ano — reserve sua data até 31/10 e leve a Estação Bar Zero sem custo"</em>. Ativar o fluxo de atendimento com as 4 perguntas e a meta de <strong>primeira resposta em até 2 horas</strong>.</p>
+<p class="note" style="margin-bottom:0"><strong>Meta:</strong> 20–25 leads no primeiro mês · 3 eventos fechados.</p>
+</li>
+<li>
+<h4 style="margin-top:0">Google Search local — Mês 2</h4>
+<p style="margin-bottom:6px">Validar volumes reais no Keyword Planner e subir campanha de Search com R$ 300/mês em "bartender Jundiaí", "open bar Jundiaí" e "drinks para evento corporativo Jundiaí". Criar e otimizar o perfil do Google Meu Negócio — é gratuito, aparece no mapa e é onde as avaliações se acumulam.</p>
+<p class="note" style="margin-bottom:0"><strong>Por quê:</strong> é o dinheiro mais barato do funil — CPC baixo, concorrência local baixa e a maior taxa de fechamento de todos os canais (28–35%).</p>
+</li>
+<li>
+<h4 style="margin-top:0">Ofensiva corporativa — Mês 2 e 3 <span class="pill p-alta">maior receita</span></h4>
+<p style="margin-bottom:6px">Montar lista das <strong>200 maiores empresas da RMJ</strong> (Jundiaí, Vinhedo, Louveira, Itupeva) com contato de RH/marketing. Abordagem por WhatsApp e e-mail com oferta de <em>degustação presencial de 30 minutos</em> na empresa. Em paralelo, obter a autorização da Volkswagen para uso como case — é o ativo de autoridade que hoje está parado.</p>
+<p class="note" style="margin-bottom:0"><strong>Prazo inegociável:</strong> concluir até <strong>31/10</strong>. Empresa fecha fornecedor de dezembro em setembro/outubro. Depois disso, a temporada está vendida — para outro.</p>
+</li>
+</ol>
+
+<!-- ============ 16 ============ -->
+<h2 id="s16"><span class="n">16</span>📌 Baseline e fontes</h2>
+
+<h3>Baseline — ponto zero em 19/08/2026</h3>
+<p class="lead">Todo resultado futuro será medido contra estes números. Registrar agora é o que torna o ROI demonstrável depois.</p>
+<table>
+<thead><tr><th>Indicador</th><th>Situação em 19/08/2026</th><th>Meta 12 meses</th></tr></thead>
+<tbody>
+<tr><td>Investimento em tráfego pago</td><td><strong>R$ 0 — nunca rodou em 10 anos</strong></td><td>R$ 500 → R$ 1.500/mês</td></tr>
+<tr><td>Leads digitais por mês</td><td>0 (100% indicação e boca a boca)</td><td>28–45</td></tr>
+<tr><td>Página do Facebook</td><td>Não existe</td><td>Ativa com BM e pixel</td></tr>
+<tr><td>Ticket médio por pessoa</td><td>R$ 28 (R$ 7.000 ÷ 250 pessoas)</td><td>R$ 38–48 no corporativo</td></tr>
+<tr><td>Avaliações públicas</td><td>0 (Google e Casamentos.com.br)</td><td>25+</td></tr>
+<tr><td>Frequência de publicação</td><td>Irregular, sem linha editorial</td><td>3 posts/semana em 3 linhas</td></tr>
+<tr><td>Tabela de preços exposta na bio</td><td>Sim — comoditiza a oferta</td><td>Removida; preço após briefing</td></tr>
+<tr><td>Portfólio visual de eventos</td><td>Quase inexistente ("não saio de trás do balcão")</td><td>10 eventos documentados</td></tr>
+<tr><td>Equipe</td><td>1 gestor + 3 freelancers operacionais</td><td>+1 pessoa de atendimento</td></tr>
+<tr><td>Separação de marcas</td><td>Drinks Camargo e Pingo Slash misturados</td><td>2 perfis, 1 BM, 1 WhatsApp</td></tr>
+</tbody>
+</table>
+
+<div class="card accent">
+<h4 style="margin-top:0">Nota metodológica</h4>
+<p style="margin-bottom:0">Preços de concorrentes são cotações públicas coletadas em 19/08/2026 e podem variar por escopo e negociação. Os cálculos de TAM/SAM/SOM usam dados oficiais (IBGE, Prefeitura de Jundiaí, base de CNPJs) combinados com premissas conservadoras de penetração explicitadas em cada linha — <strong>toda memória de cálculo está aberta nesta pesquisa e pode ser recalculada com outras premissas</strong>. Volumes de palavras-chave são estimativas de ordem de grandeza e devem ser validados no Google Keyword Planner antes do primeiro aporte em Search. Benchmarks de CPM/CPC/CPL refletem o mercado brasileiro em 2026 e devem ser recalibrados com dados próprios após 30 dias de veiculação. O CPL de referência do Meta (R$ 1.000 ≈ 50 conversas) vem da operação real da PENSE Digital, não de fonte publicada — é o número mais confiável do conjunto.</p>
+</div>
+
+<h3>Fontes</h3>
+<div class="srclist">
+<p><strong>Mercado e economia</strong><br>
+<a href="https://www.transamericaexpo.com.br/setor-de-eventos-no-brasil-inicia-2026-com-recorde-de-consumo-e-geracao-de-empregos/">Setor de eventos no Brasil inicia 2026 com recorde de consumo — Transamerica Expo Center</a> · <a href="https://www.promoview.com.br/eventos-corporativos-2026-as-6-demandas-que-as-marcas-estao-fazendo-as-agencias/">Eventos corporativos 2026: as 6 demandas das marcas — Promoview</a> · <a href="https://jundiai.sp.gov.br/a-cidade/perfil/">Perfil do município — Prefeitura de Jundiaí</a> · <a href="https://oportunidados.com.br/empresas/sao-paulo/jundiai">91.562 empresas em Jundiaí (SP) — Oportunidados</a> · <a href="https://www.ibge.gov.br/brasil/sp/jundiai">Jundiaí — IBGE Cidades</a></p>
+<p><strong>Concorrência e preços</strong><br>
+<a href="https://www.casamentos.com.br/bebidas-casamento/sao-paulo-estado/jundiai">Empresas de open bar em Jundiaí — Casamentos.com.br</a> · <a href="https://www.casamentos.com.br/bebidas-casamento/peracini-drinks--e224914">Peracini Drinks</a> · <a href="https://www.casamentos.com.br/bebidas-casamento/bartender-festas--e174480">Bartender Festas (Itupeva)</a> · <a href="https://www.pepperdrinks.com.br/corporativo">Pepper Drinks — Bar para evento corporativo</a> · <a href="https://www.drinkbartenders.com.br/produto/bartender-para-festa/">Drink Bartenders — Bartender para festa Open Bar</a> · <a href="https://www.getninjas.com.br/eventos/bartenders/preco/open-bar-de-drinks">Quanto custa contratar open bar de drinks — GetNinjas</a></p>
+<p><strong>Tendências e comportamento</strong><br>
+<a href="https://portaldohoteleiro.com.br/tendencia-bebidas-sem-alcool/">Consumo de bebidas sem álcool (dados Ipsos-Ipec/CISA) — Portal do Hoteleiro</a> · <a href="https://www.cnnbrasil.com.br/nacional/brasil/numero-de-casamentos-recua-3-e-divorcios-aumentam-49-no-brasil-diz-ibge/">Número de casamentos recua 3% no Brasil (IBGE) — CNN Brasil</a> · <a href="https://www.casamentos.com.br/artigos/como-escolher-data-casamento--c9512">Melhores meses para casar — Casamentos.com.br</a> · <a href="https://envox.com.br/gestao-de-midias-sociais/instagram-2026-horarios-para-postar-nicho-pico/agencia-de-marketing-digital/trafego-pago/vendas/">Instagram 2026: horários de pico por nicho — Envox</a></p>
+<p><strong>Benchmarks de mídia paga</strong><br>
+<a href="https://trafius.com.br/blog/cpm-medio-facebook-ads-brasil-2026">CPM médio Meta Ads Brasil 2026 — Trafius</a> · <a href="https://trafius.com.br/blog/cpc-medio-no-meta-ads-em-2026-por-segmento">CPC médio Meta Ads 2026 por segmento — Trafius</a> · <a href="https://nexusgrowth.com.br/blog/google-ads/quanto-custa-anunciar-google-ads-2026">Quanto custa anunciar no Google Ads em 2026 — Nexus Growth</a> · <a href="https://everflux.com.br/blog/quanto-custa-anunciar-tiktok/">Quanto custa anunciar no TikTok — Everflux</a> · <a href="https://aintegrare.com.br/quanto-custa-trafego-pago">Quanto custa tráfego pago em 2026 — Aintegrare</a></p>
+<p><strong>Fonte primária</strong><br>Reunião de onboarding Leandro Fernandes de Camargo × Victor Hugo Silveira — 04/08/2026, 64 minutos (transcrição Tactiq).</p>
+</div>
+
+<footer>
+<strong style="color:var(--orange)">PENSE Digital</strong> · Pesquisa de mercado e plano de lançamento digital · Drinks Camargo &amp; Pingo Slash<br>
+Elaborado por Victor Hugo Silveira · Emissão 19 de agosto de 2026 · Documento confidencial de uso do cliente
+</footer>
+
+</div>
+</body>
+</html>
